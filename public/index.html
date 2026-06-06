@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nucleus — multiplayer arena</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- in-game HUD -->
+  <div id="hud">
+    <div id="netinfo" class="panel">
+      <span class="dot"></span><span id="players">1</span> online<span id="ping"></span>
+    </div>
+    <div id="score-panel" class="panel">
+      <div class="score-label">MASS</div>
+      <div id="score-value">0</div>
+    </div>
+    <div id="leaderboard" class="panel">
+      <div class="panel-title">Leaderboard</div>
+      <ol id="leaderboard-list"></ol>
+    </div>
+    <canvas id="minimap"></canvas>
+    <div id="hint">move to steer &nbsp;•&nbsp; <b>SPACE</b> to blip &nbsp;•&nbsp; <b>R</b> to respawn &nbsp;•&nbsp; eat smaller, dodge bigger</div>
+  </div>
+
+  <div id="status" class="hidden"></div>
+
+  <!-- start screen -->
+  <div id="start-screen" class="overlay">
+    <div class="card">
+      <h1 class="title">NUCLEUS</h1>
+      <p class="subtitle">Eat. Grow. Don't get eaten.</p>
+      <input id="name-input" type="text" maxlength="14" placeholder="Enter a name" autocomplete="off" spellcheck="false" />
+      <div id="swatches"></div>
+      <button id="play-btn" class="btn-primary">Play</button>
+      <p class="controls">Mouse to steer · SPACE to blip away · R to respawn</p>
+    </div>
+  </div>
+
+  <!-- game over -->
+  <div id="game-over" class="overlay hidden">
+    <div class="card">
+      <h2 class="go-title">You got eaten</h2>
+      <p class="go-killer-line">by <span id="go-killer">???</span></p>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="go-score">0</div><div class="stat-label">Best Mass</div></div>
+        <div class="stat"><div class="stat-num" id="go-rank">#1</div><div class="stat-label">Rank</div></div>
+        <div class="stat"><div class="stat-num" id="go-time">0:00</div><div class="stat-label">Survived</div></div>
+      </div>
+      <button id="again-btn" class="btn-primary">Play Again</button>
+      <p class="controls">or press <b>R</b> to respawn</p>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "nucleus-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nucleus — a multiplayer agar.io-style arena (authoritative Node server + thin client)",
+  "scripts": {
+    "start": "node server/server.js",
+    "simtest": "node scripts/simtest.mjs",
+    "smoketest": "node scripts/smoketest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
